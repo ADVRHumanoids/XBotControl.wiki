@@ -1,10 +1,10 @@
 # Table of contents
-**[[ROS Cartesian Server|Get-started!#ros-cartesian-server]]**
-- [[Writing an IK problem for your robot|Get-started!#writing-an-ik-problem-for-your-robot]]
-- [[ROS API explained|Get-started!#ros-api-explained]]
+**[[ROS Cartesian Server|CartesIO#ros-cartesian-server]]**
+- [[Writing an IK problem for your robot|CartesIO#writing-an-ik-problem-for-your-robot]]
+- [[ROS API explained|CartesIO#ros-api-explained]]
 
 
-**[[Programmatic API|Get-started!#programmatic-api]]**
+**[[Programmatic API|CartesIO#programmatic-api]]**
 
 # ROS Cartesian Server
 The *ROS Cartesian Server* is the core of the CartesianInterface ROS API. It is a ROS node that serves
@@ -30,7 +30,7 @@ these steps:
    - a subnode `constraints` whose value is a list of constraints
    - the description of each task/constraint that is listed above
 
-Further information on how to write a problem description is provided in the [following section](Get-started!#writing-an-ik-problem-for-your-robot). The resulting structure should be as in the following example of a three-stack IK proble for a humanoid robot:
+Further information on how to write a problem description is provided in the [following section](CartesIO#writing-an-ik-problem-for-your-robot). The resulting structure should be as in the following example of a three-stack IK proble for a humanoid robot:
 ```yaml
 CartesianInterface:
   solver: "OpenSot"
@@ -73,7 +73,7 @@ CartesianInterface:
 ### Configuration via ROS parameters
 1) upload the robot URDF to `/robot_description` parameter
 2) upload the robot SRDF to `/robot_description_semantic` parameter
-3) upload the [cartesian control problem description](https://github.com/ADVRHumanoids/CartesianInterface/wiki/Get-started!#writing-an-ik-problem-for-your-robot) to the `/problem_description` parameter
+3) upload the [cartesian control problem description](https://github.com/ADVRHumanoids/CartesianInterface/wiki/CartesIO#writing-an-ik-problem-for-your-robot) to the `/problem_description` parameter
 4) if you just want to visualize the IK solution (no commands sent to the robot): 
 
     `rosparam set /xbotcore/cartesian/visual_mode true`
