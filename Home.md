@@ -2,6 +2,7 @@ Welcome to the XBotControl wiki!
 
 Available pages:
  - [XBotInterface](XBotInterface): XBot High Level API.
+ - [XBotCore + ROS](XBotCore-ROS-integration): XBot and ROS integration. 
 
 
 XBotControl tutorial:
