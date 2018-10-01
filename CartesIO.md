@@ -7,6 +7,7 @@ that can be used inside a real-time loop.
 **[[ROS Cartesian Server|CartesIO#ros-cartesian-server]]**
 - [[Writing an IK problem for your robot|CartesIO#writing-an-ik-problem-for-your-robot]]
 - [[ROS API explained|CartesIO#ros-api-explained]]
+- [[Supported Tasks|CartesIO#supported-tasks]]
 
 
 **[[Programmatic API|CartesIO#programmatic-api]]**
@@ -143,7 +144,7 @@ to the current IK solution
 # Programmatic API
 All the above functionalities are available through an (hopefully) intuitive programmatic API. Names and arguments are similar.
 
-## Supported tasks
+# Supported tasks
 ### Task parameters
 All tasks inherit the following parameters:
 - `type`: the type of task
