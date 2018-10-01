@@ -119,9 +119,8 @@ seq_id: 0"
 Standard ROS messages for IMU and FT sensors are published to topics with name `/xbotcore/ROBOT_NAME/imu/IMU_NAME` and `/xbotcore/ROBOT_NAME/ft/FT_NAME`.
 
 # ROS from the real-time layer
-[TBD]
+
 ## Supported capabilities
-[TBD]
 
 - **publishing** arbitrary ros messages from a RT plugin
 - **subscribing** to arbitrary ros topics from RT plugin
@@ -197,8 +196,3 @@ void MyPlugin::control_loop(double time, double period)
 ```
 
 **NOTE:** it is important to understand that callbacks are always called from another thread that is running in non-realtime mode (more specifically, the *CommunicationHandler*). For this reason, the user should make use of appropriate *synchronization methods*, like mutexes, atomic types, ...
-## Use *publishers* from RT
-## Use *subscribers* from RT
-## Use *service servers* from RT
-## Extending the *Communication Handler* loop
-## Technical details
