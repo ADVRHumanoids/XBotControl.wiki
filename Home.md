@@ -1,6 +1,7 @@
 Welcome to the XBotControl wiki!
 
 Available pages:
+ - [Quick Start](Quick-XBotCore-Start): XBotCore simple usage.
  - [XBotInterface](XBotInterface): XBot High Level API.
  - [XBotCore + ROS](XBotCore-ROS-integration): XBot and ROS integration. 
  - [CartesIO](CartesIO): Cartesian Control engine.
