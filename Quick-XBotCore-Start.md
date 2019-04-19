@@ -12,7 +12,7 @@ This will generate a ready to use skeleton for a XBot plugin.
 
 Choose the configuration file (details [here](https://github.com/ADVRHumanoids/tutorial_iros2018/blob/master/configs/instructions.ipynb) related to the robot you want to use.
 ```
-user@user-desktop:~$ set_xbot_config $ROBOTOLOGY_ROOT/configs/CentauroConfig/centauro_basic.yaml  
+user@user-desktop:~$ set_xbot_config $XBOT_ROOT/configs/CentauroConfig/centauro_basic.yaml  
 ```
 
 You can check the config file you are using at anytime by running
