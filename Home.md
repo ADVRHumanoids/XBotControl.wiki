@@ -1,6 +1,7 @@
 Welcome to the XBotControl wiki!
 
 Available pages:
+ - [Install, Configure, Uninstall](Install,-Configure,-Uninstall): XBotControl installation/configuration guidelines.
  - [Quick Start](Quick-XBotCore-Start): XBotCore simple usage.
  - [XBotInterface](XBotInterface): XBot High Level API.
  - [XBotCore + ROS](XBotCore-ROS-integration): XBot and ROS integration. 
