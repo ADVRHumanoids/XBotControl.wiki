@@ -2,7 +2,8 @@ Welcome to the XBotControl wiki!
 
 Available pages:
  - [Install, Configure, Uninstall](Install,-Configure,-Uninstall): XBotControl installation/configuration guidelines.
- - [Quick Start](Quick-XBotCore-Start): XBotCore simple usage.
+ - [Basic XBotCore Example](Basic-XBotCore-Example): Basic example of the XBotCore.
+ - [Quick Start](Quick-XBotCore-Start): XBotCore quick start.
  - [XBotInterface](XBotInterface): XBot High Level API.
  - [XBotCore + ROS](XBotCore-ROS-integration): XBot and ROS integration. 
  - [CartesIO](CartesIO): Cartesian Control engine.
