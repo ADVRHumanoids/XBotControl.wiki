@@ -1,12 +1,5 @@
 Quick Start
 ===========
-**Create a plugin**
-
-Run the script
-```
-user@user-desktop:~$ generate_XBot_Plugin.sh MyPluginName  
-```
-This will generate a ready to use skeleton for a XBot plugin.
 
 **Run the XBotCore in dummy mode**
 
@@ -98,3 +91,11 @@ To stop the plugin simply:
 ```
 rosservice call /xbotcore/Plugin_Name_switch 0
 ```
+
+**Create a plugin**
+
+Run the script
+```
+user@user-desktop:~$ generate_XBot_Plugin.sh MyPluginName  
+```
+This will generate a ready to use skeleton for a XBot plugin.
