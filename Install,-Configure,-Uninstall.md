@@ -4,6 +4,12 @@ Supported Operating System: **Ubuntu 16.04**
 
 Since XBotControl comes with built-in ROS support, you should first install and configure ROS kinetic as described here http://wiki.ros.org/kinetic/Installation/Ubuntu
 
+In particular do not forget the configuration step:
+
+```
+echo "source /opt/ros/kinetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
 
 Download the release version you want to install from https://github.com/ADVRHumanoids/XBotControl/releases
 
@@ -35,7 +41,12 @@ The answer should be:
 /opt/xbot/build/install/share/xbot
 ```
 
-Remember to source in each of the terminal you are using or to put the source command in your .bashrc
+Remember to source in each of the terminal you are using or to put the source command in your .bashrc:
+
+```
+echo ". /opt/xbot/build/install/share/xbot/setup.bash" >> ~/.bashrc
+. ~/.bashrc
+```
 
 Later on you can set YOUR_CONFIG_YAML (e.g. /home/embedded/configs/my_robot.yaml): this is going to be used in the following XBotCore executions.
 
