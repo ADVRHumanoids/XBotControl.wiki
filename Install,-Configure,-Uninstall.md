@@ -1,6 +1,7 @@
 # Install
 
 Supported Operating System: **Ubuntu 16.04**
+Supported Simulation Environment: **Gazebo 8**
 
 Since XBotControl comes with built-in ROS support, you should first install and configure ROS kinetic as described here http://wiki.ros.org/kinetic/Installation/Ubuntu
 
