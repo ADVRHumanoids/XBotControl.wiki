@@ -41,7 +41,7 @@ The answer should be:
 /opt/xbot/build/install/share/xbot
 ```
 
-Remember to source in each of the terminal you are using or to put the source command in your .bashrc:
+You can also choose to put the source command in your .bashrc:
 
 ```
 echo ". /opt/xbot/build/install/share/xbot/setup.bash" >> ~/.bashrc
