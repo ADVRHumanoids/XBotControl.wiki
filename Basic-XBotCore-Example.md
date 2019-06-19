@@ -26,7 +26,7 @@ In another terminal you can use the [RViZ](http://wiki.ros.org/rviz) tool to vis
 rviz
 ```
 and adding a _"RobotModel"_ with the following Robot Description: _xbotcore/robot_description_
-Remind to select an existent _"Fixed Frame"_ from the list.
+Remind to select "world" for "Fixed Frame" in "Global Options".
 
 This should be the visualization:
 
