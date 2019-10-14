@@ -20,103 +20,124 @@ Some **rules of thumb** that apply inside the RT domains are the following:
 - calling blocking functions *should* be avoided
 - ....
 
-On the contrary, NRT processes are way more flexible, making the programmer's work a lot easier. For this reason, one of the main goals of *XbotCore* is to provide a seamless integration with NRT middlewares that are most commonly used in the robotics community. This page is about the integration between **XbotCore** and the [**Robot Operating System (ROS)**](http://www.ros.org/) middleware.
+On the contrary, NRT processes are way more flexible, making the programmer's work a lot easier. For this reason, one of the main goals of *XBotCore* is to provide a seamless integration with NRT middlewares that are most commonly used in the robotics community. This page is about the integration between **XbotCore** and the [**Robot Operating System (ROS)**](http://www.ros.org/) middleware.
 
-*XbotCore* provides two families of ROS interfaces:
-- a **joint space interface**, consisting in **standard ROS topics** that are advertised/subscribed to by *XbotCore* itself in order to publish the robot state (including sensors) and accept commands
+*XBotCore* provides two families of ROS interfaces:
+- a **joint space interface**, consisting in **standard ROS topics** that are advertised/subscribed to by *XBotCore* itself in order to publish the robot state (including sensors) and accept commands
 - tools for using a subset of **ROS inter-process** communication capabilities **from the RT domain**
 
-In both cases, no magic is being used, and the previously stated *rules of thumb* still apply. The trick is to use ROS api from a NRT thread, that communicates with the *XbotCore RT thread* in a way that **RT performance is not deteriorated**. What *XbotCore* does is to wrap this machinery in a transparent and easy-to-use way.
+In both cases, no magic is being used, and the previously stated *rules of thumb* still apply. The trick is to use ROS API from a NRT thread, that communicates with the *XbotCore RT thread* in a way that **RT performance is not deteriorated**. What *XBotCore* does is to wrap this machinery in a transparent and easy-to-use way.
 
 # Joint space interface
-Ros-powered robots expose to their users an interface that is mainly based on *topics*. For instance, the robot joint state is usually published to a `/joint_state` topic through `sensor_msgs/JointState` messages. The same kind of message can be published by the user on a `/command` topic in order to control the robot.  
+ROS-powered robots expose to their users an interface that is mainly based on *topics*. For instance, the robot joint state is usually published to a `/joint_state` topic through `sensor_msgs/JointState` messages. The same kind of message can be published by the user on a `/command` topic in order to control the robot.  
 
-With *XbotCore* we offer a very similar interface to the ROS middleware, the only difference lying in the message type being used. Broadly speaking, in *XbotCore* we use **extended** joint state messages that make it possibile to perform more flexible control of the robot than it is allowed with standard ROS.
+With *XBotCore* we offer a very similar interface to the ROS middleware, the only difference lying in the message type being used. Broadly speaking, in *XBotCore* we use **extended** joint state messages that make it possible to perform more flexible control of the robot than it is allowed with standard ROS.
 
 Some details are provided in the following sections.
 
 ## The *joint states* topic
-*XbotCore* will publish the robot joint state on a topic characterized as follows:
-- **topic name:** `/xbotcore/ROBOT_NAME/joint_state`
+*XBotCore* will publish the robot joint state on a topic characterized as follows:
+- **topic name:** `/xbotcore/joint_state`
 - **rate:** 200 Hz (default value)
-- **message type:** `XCM/JointStateAdvr`, whose definition is inside the [XCM package](https://github.com/ADVRHumanoids/XCM)
+- **message type:** `xbot_msgs/JointState`, whose definition is inside the [xbot_msgs package](https://github.com/ADVRHumanoids/xbot_msgs)
 
 The definition of the message extends the standard `JointState` as follows:
 
 ```
+std_msgs/Header header
+
+# Joint names
 string[] name
 
-float64[] link_position
-float64[] motor_position
-float64[] link_velocity
-float64[] motor_velocity
-float64[] effort
-float64[] temperature
+# Sensed data
+float32[] link_position
+float32[] motor_position
+float32[] link_velocity
+float32[] motor_velocity
+float32[] effort
+uint16[] temperature_motor
+uint16[] temperature_driver
 
-float64[] position_reference
-float64[] velocity_reference
-float64[] effort_reference
-float64[] stiffness
-float64[] damping
+# Desired values
+float32[] position_reference
+float32[] velocity_reference
+float32[] effort_reference
+float32[] stiffness
+float32[] damping
 
-float64[] fault
+# Fault
+uint16[] fault
 
+# Auxiliary field (usually for motor current)
 string aux_name
-float64[] aux
+float32[] aux
+
 ``` 
 
 ## *Robot state publisher* (i.e. ROS TF)
-Inside the ROS ecosystem it is often the case that a special component (a ROS node) which is called the **robot_state_publisher** is run in order to publish transforms between all robot links. *XbotCore* runs such component internally, so that ROS nodes are able to read the robot transforms from the `/tf` topic. Moreover, the robot URDF is published to the *ROS parameter server* under the name `/xbotcore/ROBOT_NAME/robot_description`.
+Inside the ROS ecosystem it is often the case that a special component (a ROS node) which is called the **robot_state_publisher** is run in order to publish transforms between all robot links. *XBotCore* runs such component internally, so that ROS nodes are able to read the robot transforms from the `/tf` topic. Moreover, the robot URDF is published to the *ROS parameter server* under the name `/xbotcore/robot_description`.
 
 ## The *command* topic
 *XbotCore* subscribes to a command topic, which is characterized as follows:
-- **topic name:** `/xbotcore/ROBOT_NAME/command`
+- **topic name:** `/xbotcore/command`
 - **rate:** 200 Hz (default value)
-- **message type:** `XCM/CommandAdvr`, whose definition is inside the [XCM package](https://github.com/ADVRHumanoids/XCM)
+- **message type:** `xbot_msgs/JointCommand`, whose definition is inside the [xbot_msgs package](https://github.com/ADVRHumanoids/xbot_msgs)
 
 The definition of the message extends the standard `JointState` as follows:
 
 ```
-string[] name
-float64[] position
-float64[] velocity
-float64[] effort
-float64[] stiffness
-float64[] damping
+std_msgs/Header header
 
+# Joint names
+string[] name
+
+# Desired values
+float32[] position
+float32[] velocity
+float32[] effort
+float32[] stiffness
+float64[] damping
+uint8[] ctrl_mode
+
+# Auxiliary field
 string aux_name
-float64[] aux
+float32[] aux
+
 ``` 
 
-Messages that are published on this topic are **parsed by *XbotCore* as follows**:
+Messages that are published on this topic are **parsed by *XBotCore* as follows**:
 - all fields are interpreted according to the **joint serializaton** established by the `name` field
 - any subset of the robot joints can be specified inside the `name` field
 - the number of values inside each field can be lower than the number of joints specified inside the `name` field
 
 ## Direct joint-space control from ROS (example)
-In order to perform direct joint-space control from ROS, a few steps are required. This is because *XbotCore* by default disables control from any NRT middleware in favour of real-time control through *RT plugins*. In order to enable control from the NRT layer, a special plugin `XBotCommunicationPlugin` must be enabled by
+In order to perform direct joint-space control from ROS, a few steps are required. This is because *XBotCore* by default disables control from any NRT middleware in favour of real-time control through *RT plugins*. In order to enable control from the NRT layer, a special plugin `XBotCommunicationPlugin` must be enabled by
 - making sure that **all RT plugins are stopped**
 - enable the `XBotCommunicationPlugin` by calling the service `/XBotCommunicationPlugin_switch` with argument `true`
 
 An example follows
 ```
 user@pc-name:$ rosservice call /XBotCommunicationPlugin_switch 1
-user@pc-name:$ rostopic pub -r 200 /xbotcore/centauro/command XCM/CommandAdvr "name: ['torso_yaw', 'j_arm1_1']
-position: [1.0, 0.3]
-velocity: []
-effort: []
-stiffness: []
-damping: []
+user@pc-name:$ rostopic pub /xbotcore/command xbot_msgs/JointCommand "header:
+  seq: 0
+  stamp: {secs: 0, nsecs: 0}
+  frame_id: ''
+name: ['torso_yaw']
+position: [0.5]
+velocity: [0]
+effort: [0]
+stiffness: [0]
+damping: [0]
+ctrl_mode: [1]
 aux_name: ''
-aux: [0]
-seq_id: 0" 
+aux: [0]" 
 ```
 
 **NOTE:** messages should be *continuously streamed* to the command topic, rather than published once
 
 ## Imu and force-torque sensors
 
-Standard ROS messages for IMU and FT sensors are published to topics with name `/xbotcore/ROBOT_NAME/imu/IMU_NAME` and `/xbotcore/ROBOT_NAME/ft/FT_NAME`.
+Standard ROS messages for IMU and FT sensors are published to topics with name `/xbotcore/imu/IMU_NAME` and `/xbotcore/ft/FT_NAME`.
 
 # ROS from the real-time layer
 
