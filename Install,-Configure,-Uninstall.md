@@ -68,8 +68,8 @@ sudo dpkg -P xbotcontrol
 - Install Gazebo 8 on Ubuntu 16.04 after the above described installation
 
 ```
-sudo apt-get remove gazebo
-sudo apt-get install gazebo8
+sudo apt-get remove gazebo7*
+sudo apt-get install gazebo8 libgazebo8-dev ros-kinetic-gazebo8-*
 ```
 
 
