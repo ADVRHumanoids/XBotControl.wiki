@@ -62,3 +62,15 @@ set_xbot_config YOUR_CONFIG_YAML
 ```
 sudo dpkg -P xbotcontrol
 ```
+
+# Troubleshooting
+
+- Install Gazebo 8 on Ubuntu 16.04 after the above described installation
+
+```
+sudo apt-get remove gazebo
+sudo apt-get install gazebo8
+```
+
+
+
