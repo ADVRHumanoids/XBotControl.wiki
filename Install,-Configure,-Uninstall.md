@@ -71,6 +71,8 @@ sudo dpkg -P xbotcontrol
 sudo apt-get remove gazebo7*
 sudo apt-get install gazebo8 libgazebo8-dev ros-kinetic-gazebo8-*
 ```
+- if you have linking issues with the latest version of orocos_kdl, a temporary fix is the following:
 
-
-
+```
+sudo ln -s /opt/ros/kinetic/lib/liborocos-kdl.so.1.3.2 /opt/ros/kinetic/lib/liborocos-kdl.so.1.3.0
+```
