@@ -69,6 +69,11 @@ sudo dpkg -P xbotcontrol
 
 ```
 sudo apt-get remove gazebo7*
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+
+wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+
+sudo apt-get update
 sudo apt-get install gazebo8 libgazebo8-dev ros-kinetic-gazebo8-*
 ```
 - if you have linking issues with the latest version of orocos_kdl, a temporary fix is the following:
